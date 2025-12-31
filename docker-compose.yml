@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  grpc-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    ports:
+      - "50051:50051"
+    environment:
+      - SERVER_PORT=50051
+      - LOG_LEVEL=debug
+    networks:
+      - grpc-network
+
+  grpc-client:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    depends_on:
+      - grpc-server
+    environment:
+      - SERVER_HOST=grpc-server
+      - SERVER_PORT=50051
+    networks:
+      - grpc-network
+
+networks:
+  grpc-network:
+    driver: bridge

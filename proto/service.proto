@@ -1,0 +1,21 @@
+syntax = "proto3";
+package service;
+option go_package = "./proto";
+
+service Greeter {
+  // 一元 RPC
+  rpc SayHello(HelloRequest) returns (HelloReply) {}
+
+  // 服务端流式 RPC
+  rpc SayHelloServerStream(HelloRequest) returns (stream HelloReply) {}
+
+  // 客户端流式 RPC
+  rpc SayHelloClientStream(stream HelloRequest) returns (HelloReply) {}
+
+  // 双向流式 RPC
+  rpc SayHelloBidiStream(stream HelloRequest) returns (stream HelloReply) {}
+}
+
+message HelloRequest {string name = 1;}
+
+message HelloReply {string message = 1;}
